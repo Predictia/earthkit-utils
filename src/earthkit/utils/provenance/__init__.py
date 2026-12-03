@@ -7,6 +7,7 @@
 # nor does it submit to any jurisdiction.
 
 from earthkit.utils.config import is_provenance_enabled
+from earthkit.utils.provenance.graph import SCHEMA_VERSION, ProvenanceGraph, ProvenanceNode
 from earthkit.utils.provenance.items import (
     BaseProvenanceItem,
     FunctionCallProvenanceItem,
@@ -21,9 +22,12 @@ __all__ = [
     "BaseProvenanceItem",
     "FunctionCallProvenanceItem",
     "MessageProvenanceItem",
+    "ProvenanceGraph",
     "ProvenanceItem",
+    "ProvenanceNode",
     "RawProvenanceItem",
     "RichProvenanceItem",
+    "SCHEMA_VERSION",
     "is_provenance_enabled",
     "register_provenance_item",
 ]
