@@ -646,3 +646,78 @@ class Config:
             if self.autosave:
                 msg += f" Still, the value {action} here will be saved to the config file."
             warnings.warn(msg)
+
+
+try:
+    from earthkit.utils._version import __version__ as _version
+except ImportError:  # pragma: no cover
+    _version = "999"
+
+
+def _as_bool(value: Any, name: str | None = None, none_ok: bool = False) -> bool:
+    """Parse a configuration value as a boolean.
+
+    Accepts native booleans, integers ``0``/``1``, and case-insensitive
+    string representations (``"true"``, ``"false"``, ``"1"``, ``"0"``,
+    ``"yes"``, ``"no"``, ``"on"``, ``"off"``).
+
+    Parameters
+    ----------
+    value : Any
+        Raw configuration value to parse.
+    name : str | None, optional
+        Name of the configuration option for error messages.
+    none_ok : bool, optional
+        Whether ``None`` is accepted (unused, kept for getter interface).
+
+    Returns
+    -------
+    bool
+        Parsed boolean value.
+
+    Raises
+    ------
+    ValueError
+        If ``value`` cannot be interpreted as a boolean.
+    """
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, int) and value in (0, 1):
+        return bool(value)
+    if isinstance(value, str):
+        normalized = value.strip().lower()
+        if normalized in {"1", "true", "yes", "on"}:
+            return True
+        if normalized in {"0", "false", "no", "off"}:
+            return False
+    option_label = f" for config option '{name}'" if name else ""
+    raise ValueError(f"Invalid boolean value{option_label}: {value!r}")
+
+
+CONFIG = Config.create(
+    "utils",
+    {
+        "track-provenance": ConfigOption(
+            False,
+            "Enable provenance tracking across earthkit packages.",
+            getter=_as_bool,
+            kind=bool,
+        ),
+    },
+    version=_version,
+)
+config = CONFIG
+
+
+def is_provenance_enabled() -> bool:
+    """Return whether provenance tracking is currently enabled.
+
+    Checks the ``"track-provenance"`` configuration option in
+    ``earthkit.utils.config.CONFIG``.
+
+    Returns
+    -------
+    bool
+        ``True`` if provenance tracking is enabled, ``False`` otherwise.
+    """
+    return bool(CONFIG.get("track-provenance"))
