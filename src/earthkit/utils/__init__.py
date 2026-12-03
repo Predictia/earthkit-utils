@@ -15,11 +15,12 @@ except ImportError:  # pragma: no cover
     # Local copy or not installed with setuptools
     __version__ = "999"
 
-from earthkit.utils import array, decorators, units
+from earthkit.utils import array, decorators, provenance, units
 
 __all__ = [
     "__version__",
     "array",
     "decorators",
+    "provenance",
     "units",
 ]
