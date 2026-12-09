@@ -15,6 +15,7 @@ from earthkit.utils.decorators._format_handlers import format_handler
 from earthkit.utils.decorators._thread_handlers import thread_safe_cached_property
 from earthkit.utils.decorators._xarray_ufunc import xarray_ufunc
 from earthkit.utils.decorators._fieldlist_ufunc import fieldlist_ufunc
+from earthkit.utils.decorators._provenance import with_provenance, with_provenance_message
 
 __all__ = [
     "ExperimentalWarning",
@@ -26,4 +27,6 @@ __all__ = [
     "dispatch",
     "xarray_ufunc",
     "fieldlist_ufunc",
+    "with_provenance",
+    "with_provenance_message",
 ]
