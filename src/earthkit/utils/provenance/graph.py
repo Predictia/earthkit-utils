@@ -469,6 +469,31 @@ class ProvenanceGraph:
 
         return ordered
 
+    def to_cf_history(
+        self,
+        existing_history: str | None = None,
+        *,
+        newest_first: bool = False,
+    ) -> str:
+        """Generate a linear CF-2.6.2 compliant ``history`` string from this DAG.
+
+        Parameters
+        ----------
+        existing_history : str | None, optional
+            Pre-existing ``history`` attribute string whose legacy lines should
+            be preserved if not already present in the graph.
+        newest_first : bool, optional
+            If ``True``, order lines from newest to oldest. Defaults to ``False``.
+
+        Returns
+        -------
+        str
+            Multi-line CF ``history`` string.
+        """
+        from earthkit.utils.provenance.history import generate_cf_history
+
+        return generate_cf_history(self, existing_history=existing_history, newest_first=newest_first)
+
     def to_dict(self) -> dict[str, Any]:
         """Serialize this DAG using the versioned provenance JSON schema.
 

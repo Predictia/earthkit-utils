@@ -8,6 +8,7 @@
 
 from earthkit.utils.config import is_provenance_enabled
 from earthkit.utils.provenance.graph import SCHEMA_VERSION, ProvenanceGraph, ProvenanceNode
+from earthkit.utils.provenance.history import generate_cf_history, graph_from_cf_history
 from earthkit.utils.provenance.items import (
     BaseProvenanceItem,
     FunctionCallProvenanceItem,
@@ -24,6 +25,8 @@ __all__ = [
     "ProvenanceNode",
     "RawProvenanceItem",
     "SCHEMA_VERSION",
+    "generate_cf_history",
+    "graph_from_cf_history",
     "is_provenance_enabled",
     "register_provenance_item",
 ]
